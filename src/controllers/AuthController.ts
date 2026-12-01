@@ -61,6 +61,8 @@ export class AuthController {
         }
 
         if (!user.confirmed) {
+            await Token.deleteMany({ user: user._id })
+
             const token = new Token()
             token.user = user._id
             token.token = generateToken()
@@ -97,6 +99,8 @@ export class AuthController {
             return res.status(403).json({ errors: [{ msg: 'User is already confirmed' }] })
         }
 
+        await Token.deleteMany({ user: user._id })
+
         const token = new Token()
         token.token = generateToken()
         token.user = user._id
@@ -119,6 +123,8 @@ export class AuthController {
         if (!user) {
             return res.status(404).json({ errors: [{ msg: 'User is not registered' }] })
         }
+
+        await Token.deleteMany({ user: user._id })
 
         const token = new Token()
         token.token = generateToken()

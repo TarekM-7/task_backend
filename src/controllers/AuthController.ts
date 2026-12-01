@@ -140,4 +140,16 @@ export class AuthController {
 
         res.json({ message: 'Check your email for instructions' })
     }
+
+    static validateToken: RequestHandler = async (req, res) => {
+        const { token } = req.body
+
+        const tokenExists = await Token.findOne({ token })
+
+        if (!tokenExists) {
+            return res.status(404).json({ errors: [{ msg: 'Invalid token' }] })
+        }
+
+        res.json({ message: 'Valid token, set your new password' })
+    }
 }

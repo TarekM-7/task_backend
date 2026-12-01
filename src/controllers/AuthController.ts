@@ -111,4 +111,27 @@ export class AuthController {
 
         res.json({ message: 'A new token has been sent to your email' })
     }
+
+    static forgotPassword: RequestHandler = async (req, res) => {
+        const { email } = req.body
+
+        const user = await User.findOne({ email })
+        if (!user) {
+            return res.status(404).json({ errors: [{ msg: 'User is not registered' }] })
+        }
+
+        const token = new Token()
+        token.token = generateToken()
+        token.user = user._id
+
+        await token.save()
+
+        await AuthEmail.sendPasswordResetToken({
+            email: user.email,
+            name: user.name,
+            token: token.token
+        })
+
+        res.json({ message: 'Check your email for instructions' })
+    }
 }

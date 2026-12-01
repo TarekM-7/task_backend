@@ -23,4 +23,6 @@ router.post(
     AuthController.requestConfirmationCode
 )
 
+router.post('/forgot-password', emailValidator, handleInputErrors, AuthController.forgotPassword)
+
 export default router
